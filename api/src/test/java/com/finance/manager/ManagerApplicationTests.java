@@ -1,10 +1,9 @@
 package com.finance.manager;
 
+import com.finance.manager.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class ManagerApplicationTests {
+class ManagerApplicationTests extends IntegrationTest {
 
 	@Test
 	void contextLoads() {
