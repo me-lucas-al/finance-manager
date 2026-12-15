@@ -1,3 +1,19 @@
 spring:
   application:
     name: manager
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  database:
+    host: ${DB_HOST:}
+    port: ${DB_PORT:0}
+    name: ${DB_NAME:}
+    user: ${DB_USER:}
+    password: ${DB_PASSWORD:}
