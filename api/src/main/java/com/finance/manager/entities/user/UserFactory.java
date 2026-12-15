@@ -1,0 +1,11 @@
+package com.finance.manager.entities.user;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class UserFactory {
+    public static User register(String email, String passwordHash, String name) {
+        return new User(email, passwordHash, name, UserRole.USER, UserStatus.PENDING_VERIFICATION);
+    }
+}
