@@ -1,5 +1,6 @@
-package com.finance.manager.entities.user;
+package com.finance.manager.entity.user;
 
+import com.finance.manager.valueobject.Email;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -21,7 +22,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 @NoArgsConstructor
 public class User {
 
-    User(String email, String passwordHash, String name, UserRole role, UserStatus status) {
+    User(Email email, String passwordHash, String name, UserRole role, UserStatus status) {
         this.email = email;
         this.passwordHash = passwordHash;
         this.name = name;
@@ -34,7 +35,7 @@ public class User {
     private UUID id;
 
     @Column(nullable = false, unique = true, length = 254)
-    private String email;
+    private Email email;
 
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
