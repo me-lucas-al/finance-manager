@@ -17,3 +17,8 @@ app:
     name: ${DB_NAME:}
     user: ${DB_USER:}
     password: ${DB_PASSWORD:}
+  security:
+    password-hashing:
+      memory-kib: 19456
+      iterations: 2
+      parallelism: 1
