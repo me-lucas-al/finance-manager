@@ -1,4 +1,4 @@
-package com.finance.manager.config;
+package com.finance.manager.config.properties;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
