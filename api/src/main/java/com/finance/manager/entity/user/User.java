@@ -1,14 +1,8 @@
 package com.finance.manager.entity.user;
 
+import com.finance.manager.persistence.EmailConverter;
 import com.finance.manager.valueobject.Email;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.Getter;
@@ -34,6 +28,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Convert(converter = EmailConverter.class)
     @Column(nullable = false, unique = true, length = 254)
     private Email email;
 
